@@ -165,11 +165,6 @@ export const AboutMePanel = () => {
             </a>
             {', lets connect!'}
           </p>
-          <p className={'text-white/50 text-xs font-kanit leading-relaxed'}>
-            {
-              'Privacy: this site uses PostHog to count visits and clicks. It sets no cookies and does not try to identify you.'
-            }
-          </p>
         </div>
       </div>
     </>
