@@ -127,7 +127,7 @@ export const AboutMePanel = () => {
             </p>
             <p>
               {
-                'Outside of work I collect hobbies like Pokemon: water skiing, snowboarding, racing motorbikes, electric longboarding, board gaming, painting, piano, drums (I even used to play in a heavy metal band). If it sounds interesting, I have probably already tried it.'
+                'Outside of work I collect hobbies like they are going out of fashion: water skiing, snowboarding, racing motorbikes, electric longboarding, board gaming, painting, piano, drums (I even used to play in a heavy metal band). If it sounds interesting, I have probably already tried it.'
               }
             </p>
           </div>
