@@ -181,7 +181,7 @@ export const ActionBar = () => {
               onMouseEnter={() => setText('STEAL MY CODE →')}
             >
               <Icon
-                href={'https://github.com/waldowred5/waldow-portfolio-2025'}
+                href={'https://github.com/waldowred5/waldow-portfolio'}
                 onClick={() => trackOutboundClicked('github', 'action_bar')}
               >
                 <FaGithub />
