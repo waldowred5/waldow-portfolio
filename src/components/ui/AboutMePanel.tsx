@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { IconContext } from 'react-icons';
 import { LuBookOpen, LuX } from 'react-icons/lu';
 
+import { trackOutboundClicked } from '@/lib/analytics.ts';
 import {
   TABLET_BREAKPOINT,
   THEME_TRANSITION_DURATION,
@@ -155,6 +156,7 @@ export const AboutMePanel = () => {
               href={'https://www.linkedin.com/in/daniel-waldow/'}
               target={'_blank'}
               rel={'noreferrer'}
+              onClick={() => trackOutboundClicked('linkedin', 'about_panel')}
               className={
                 'text-white/70 underline hover:text-white transition-colors duration-150'
               }
@@ -162,6 +164,11 @@ export const AboutMePanel = () => {
               {'LinkedIn'}
             </a>
             {', lets connect!'}
+          </p>
+          <p className={'text-white/50 text-xs font-kanit leading-relaxed'}>
+            {
+              'Privacy: this site uses PostHog to count visits and clicks. It sets no cookies and does not try to identify you.'
+            }
           </p>
         </div>
       </div>

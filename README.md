@@ -22,6 +22,10 @@ For more info head to: [Repo Visualizer](https://octo.github.com/projects/repo-v
 - [Tailwind](https://tailwindcss.com/)
 - [three.js](https://threejs.org/)
 
+### Analytics:
+
+Set `VITE_POSTHOG_KEY` to send events to [PostHog](https://posthog.com/). Without it, nothing is sent.
+
 ### Notable Features:
 
 - Coming Soon
