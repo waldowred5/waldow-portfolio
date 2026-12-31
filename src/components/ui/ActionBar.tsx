@@ -9,6 +9,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { PiPaintBucketFill } from 'react-icons/pi';
 import { RiFullscreenExitLine, RiFullscreenFill } from 'react-icons/ri';
 
+import { trackOutboundClicked, trackThemeChanged } from '@/lib/analytics.ts';
 import { useCanvasLoaded } from '@/store/useCanvasLoaded.ts';
 import { useCodingSceneReady } from '@/store/useCodingSceneReady.ts';
 import { SCENE, useScene } from '@/store/useScene.ts';
@@ -27,6 +28,11 @@ export const ActionBar = () => {
       toggleTheme: state.toggleTheme,
     };
   });
+
+  const changeTheme = () => {
+    toggleTheme();
+    trackThemeChanged(useTheme.getState().theme, 'action_bar');
+  };
 
   const isLoaded = useCanvasLoaded((s) => s.isLoaded);
   const isCodingReady = useCodingSceneReady((s) => s.isReady);
@@ -67,7 +73,7 @@ export const ActionBar = () => {
               className={'cursor-pointer'}
               onMouseEnter={() => setText('HOME')}
             >
-              <Icon onClick={() => requestScene(SCENE.HERO)}>
+              <Icon onClick={() => requestScene(SCENE.HERO, 'action_bar')}>
                 <BsHouseDoor />
               </Icon>
             </div>
@@ -80,7 +86,9 @@ export const ActionBar = () => {
             >
               <Icon
                 onClick={
-                  isCodingReady ? () => requestScene(SCENE.CODING) : undefined
+                  isCodingReady
+                    ? () => requestScene(SCENE.CODING, 'action_bar')
+                    : undefined
                 }
               >
                 <BsPerson />
@@ -138,7 +146,7 @@ export const ActionBar = () => {
               className={`${isLoaded ? 'cursor-pointer' : 'cursor-not-allowed opacity-30'}`}
               onMouseEnter={() => isLoaded && setText('CHANGE SITE THEME')}
             >
-              <Icon onClick={isLoaded ? toggleTheme : undefined}>
+              <Icon onClick={isLoaded ? changeTheme : undefined}>
                 <PiPaintBucketFill />
               </Icon>
             </div>
@@ -160,7 +168,10 @@ export const ActionBar = () => {
               className={'cursor-pointer'}
               onMouseEnter={() => setText('STALK MY CAREER →')}
             >
-              <Icon href={'https://www.linkedin.com/in/daniel-waldow/'}>
+              <Icon
+                href={'https://www.linkedin.com/in/daniel-waldow/'}
+                onClick={() => trackOutboundClicked('linkedin', 'action_bar')}
+              >
                 <FaLinkedin />
               </Icon>
             </div>
@@ -170,7 +181,8 @@ export const ActionBar = () => {
               onMouseEnter={() => setText('STEAL MY CODE →')}
             >
               <Icon
-                href={'https://github.com/waldowred5/waldow-portfolio-2025'}
+                href={'https://github.com/waldowred5/waldow-portfolio'}
+                onClick={() => trackOutboundClicked('github', 'action_bar')}
               >
                 <FaGithub />
               </Icon>

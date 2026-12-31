@@ -7,13 +7,17 @@ export const SCENE = {
   CODING: 'CODING',
 };
 
+// What the visitor used to change scene
+export type SceneTrigger = 'action_bar' | 'hero_cta';
+
 interface SceneState {
   currentScene: string;
   pendingScene: string | null;
   isFadedOut: boolean;
+  trigger: SceneTrigger | null;
 
   updateScene: (scene: string) => void;
-  requestScene: (scene: string) => void;
+  requestScene: (scene: string, trigger?: SceneTrigger) => void;
   commitScene: () => void;
 }
 
@@ -22,22 +26,23 @@ export const useScene = createWithEqualityFn<SceneState>((set, get) => {
     currentScene: SCENE.HERO,
     pendingScene: null,
     isFadedOut: false,
+    trigger: null,
 
     updateScene: (scene) => {
-      set(() => ({ currentScene: scene }));
+      set(() => ({ currentScene: scene, trigger: null }));
     },
-    requestScene: (scene) => {
+    requestScene: (scene, trigger) => {
       const { currentScene } = get();
       if (scene === currentScene) {
         return;
       }
       // The coding scene zooms back into its portal first, then calls commitScene
       if (currentScene === SCENE.CODING) {
-        set({ pendingScene: scene });
+        set({ pendingScene: scene, trigger: trigger ?? null });
 
         return;
       }
-      set({ currentScene: scene });
+      set({ currentScene: scene, trigger: trigger ?? null });
     },
     // Fades to black, swaps to the pending scene while hidden, then fades back in
     commitScene: () => {

@@ -41,6 +41,7 @@
     "leva": "^0.10.0",
     "lucide-react": "^0.525.0",
     "motion": "^12.23.6",
+    "posthog-js": "^1.468.1",
     "r3f-perf": "^7.2.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

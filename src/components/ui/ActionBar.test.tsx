@@ -31,9 +31,7 @@ describe('ActionBar', () => {
     const links = container.querySelectorAll('a');
     const hrefs = Array.from(links).map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('https://www.linkedin.com/in/daniel-waldow/');
-    expect(hrefs).toContain(
-      'https://github.com/waldowred5/waldow-portfolio-2025',
-    );
+    expect(hrefs).toContain('https://github.com/waldowred5/waldow-portfolio');
   });
 
   it('shows hover label on wireframe icon mouseenter when loaded', () => {

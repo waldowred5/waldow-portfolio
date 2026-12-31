@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { IconContext } from 'react-icons';
 import { LuBookOpen, LuX } from 'react-icons/lu';
 
+import { trackOutboundClicked } from '@/lib/analytics.ts';
 import {
   TABLET_BREAKPOINT,
   THEME_TRANSITION_DURATION,
@@ -126,7 +127,7 @@ export const AboutMePanel = () => {
             </p>
             <p>
               {
-                'Outside of work I collect hobbies like Pokemon: water skiing, snowboarding, racing motorbikes, electric longboarding, board gaming, painting, piano, drums (I even used to play in a heavy metal band). If it sounds interesting, I have probably already tried it.'
+                'Outside of work I collect hobbies like they are going out of fashion: water skiing, snowboarding, racing motorbikes, electric longboarding, board gaming, painting, piano, drums (I even used to play in a heavy metal band). If it sounds interesting, I have probably already tried it.'
               }
             </p>
           </div>
@@ -155,6 +156,7 @@ export const AboutMePanel = () => {
               href={'https://www.linkedin.com/in/daniel-waldow/'}
               target={'_blank'}
               rel={'noreferrer'}
+              onClick={() => trackOutboundClicked('linkedin', 'about_panel')}
               className={
                 'text-white/70 underline hover:text-white transition-colors duration-150'
               }
